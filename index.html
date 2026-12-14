@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><script>(function(){var B='202612150030';if(!/^https?:/.test(location.protocol))return;var d=document.documentElement;d.style.visibility='hidden';var done=function(){d.style.visibility=''};setTimeout(done,1500);try{fetch('version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b>B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+'?v='+Date.now());}else done()}).catch(done)}catch(e){done()}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>הדינוזאור של גפן</title>
@@ -1125,7 +1125,7 @@ let missT=null;function noteMissing(t){if(!STANDALONE||!FBS||VO[t]||MISS[t]||!t|
 /* recording studio */
 let recMR=null,recChunks=[],recFor=null,recFilter='todo';
 function allLines(){const set=new Set(LINES);Object.keys(MISS).forEach(t=>set.add(t));const nm=(S&&S.name)||'';
- for(let d=2;d<=12;d++)set.add(`עוד ${d} ימים ליום ההולדת של גפן!`);for(let d=2;d<=12;d++)set.add(`ברוכים הבאים לעולם הדינוזאורים שלי! עוד ${d} ימים ליום ההולדת של גפן!`);set.add('ברוכים הבאים לעולם הדינוזאורים שלי! עוד יום אחד ליום ההולדת של גפן!');set.add('עוד יום אחד ליום ההולדת של גפן! זה מחר!');set.add('היום יום ההולדת של גפן!');
+ for(let d=2;d<=12;d++)set.add(`עוד ${d} ימים ליום ההולדת של גפן!`);set.add('עוד יום אחד ליום ההולדת של גפן! זה מחר!');set.add('היום יום ההולדת של גפן!');
  return [...set].filter(Boolean)}
 function renderRec(){const L=allLines(),done=L.filter(t=>VO[t]).length;$('#recCnt').textContent=`הוקלטו ${done} מתוך ${L.length}`;
  const show=L.filter(t=>recFilter==='all'||(recFilter==='todo'?!VO[t]:!!VO[t]));
@@ -1146,7 +1146,7 @@ if(STANDALONE){$('#sRecSec').style.display='';$('#sVsrc').value=CFG.vsrc||'mix';
  $('#sVstyle').value=CFG.vstyle||'normal';const vsave=()=>{CFG.vname=$('#sVname').value;CFG.vstyle=$('#sVstyle').value;voice=null;save('gefen.cfg',CFG);cfgT=Date.now();try{localStorage.setItem('gefen.cfgT',cfgT)}catch(e){}schedPush(0)};$('#sVname').onchange=vsave;$('#sVstyle').onchange=vsave;
  $('#sVtry').onclick=()=>{ac();try{if(speechSynthesis.speaking)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('היי גפן! אני הדינו שלך! בוא נצא למשימה!');voice=null;const vv=curV();if(vv)u.voice=vv;u.lang=vv?vv.lang:'he-IL';u.pitch=vp()[0];u.rate=vp()[1];window.__uu=u;speechSynthesis.speak(u);speechSynthesis.resume()}catch(e){}};$('#sRecOpen').onclick=()=>{$('#ovRec').classList.remove('hide');renderRec()};$('#recClose').onclick=()=>{if(recMR)recMR.stop();$('#ovRec').classList.add('hide')};$$('#ovRec .recF button').forEach(b=>b.onclick=()=>{recFilter=b.dataset.f;$$('#ovRec .recF button').forEach(x=>x.classList.toggle('on',x===b));renderRec()});$('#ovRec .recF button').classList.add('on')}
 const alignGear=()=>{try{const r=$('#snd').getBoundingClientRect(),g=$('#gear');if(!r.width)return;g.style.left=Math.max(4,r.left+r.width/2-g.offsetWidth/2)+'px'}catch(e){}};addEventListener('resize',()=>setTimeout(alignGear,50));setTimeout(alignGear,300);setTimeout(alignGear,1500);
-const BUILD='202612150024';const bTxt=b=>{if(!/^\d{12}$/.test(b))return 'גרסת פיתוח';return `${b.slice(6,8)}.${b.slice(4,6)} ${b.slice(8,10)}:${b.slice(10,12)}`};
+const BUILD='202612150030';const bTxt=b=>{if(!/^\d{12}$/.test(b))return 'גרסת פיתוח';return `${b.slice(6,8)}.${b.slice(4,6)} ${b.slice(8,10)}:${b.slice(10,12)}`};
 async function latestBuild(){if(!STANDALONE)return null;try{const r=await fetch('version.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)return null;return (await r.json()).b}catch(e){return null}}
 const doUpdate=()=>{try{sessionStorage.setItem('gefen.upd','1')}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
 async function checkUpd(auto){const m=$('#sUpdMsg');const lb=await latestBuild();
@@ -1178,7 +1178,7 @@ $('#days').addEventListener('pointerdown',async e=>{e.stopPropagation();if(peeki
   await say(t,C2)}finally{peeking=false;gsap.set(bd,{x:0,scale:1})}});
 window.addEventListener('pointerdown',e=>{if(!skipFn||!(S.done||{})[curWorld]&&!REVIEW)return;const w=$('#chWrap'),b=$('#bub');if(!(w.contains(e.target)||b.contains(e.target)))return;const n=performance.now();tapN=n-tapT<600?tapN+1:1;tapT=n;if(tapN>=3){tapN=0;skipSay()}},true);
 function splashText(){const l=daysLeft();return l<=0?'היום יום ההולדת של גפן! 🎂':l===1?'עוד יום אחד ליום ההולדת של גפן!':`עוד ${l} ימים ליום ההולדת של גפן!`}
-function runSplash(){const sp=$('#splash');if(REVIEW||TEST.on){sp.remove();return start()}
+function runSplash(){const sp=$('#splash');let upd=false;try{upd=sessionStorage.getItem('gefen.upd')==='1';sessionStorage.removeItem('gefen.upd')}catch(e){}if(REVIEW||TEST.on||upd){sp.remove();return start()}
  gsap.fromTo('.spDino',{opacity:0,y:20,scale:.92},{opacity:1,y:0,scale:1,duration:1,ease:'power2.out'});gsap.fromTo('.spT',{opacity:0,y:12},{opacity:1,y:0,duration:1,delay:.4,ease:'power2.out'});
  gsap.to('.spDino',{y:-6,duration:1.4,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1});gsap.to('.spDino',{rotation:3,duration:.7,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1});
  let done=false;const t0=Date.now();const go=()=>{if(done)return;done=true;clearInterval(wt);start();gsap.killTweensOf('.spDino');gsap.to(sp,{opacity:0,duration:.9,ease:'power1.inOut',onComplete:()=>sp.remove()})};
