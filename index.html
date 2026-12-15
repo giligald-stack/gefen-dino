@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><script>(function(){var B='202612160126';if(!/github\.io$/.test(location.hostname))return;var d=document.documentElement;d.style.visibility='hidden';var done=function(){d.style.visibility=''};setTimeout(done,1500);try{fetch('version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b>B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+'?v='+Date.now());}else done()}).catch(done)}catch(e){done()}})();</script>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><script>(function(){var B='202612160133';if(!/github\.io$/.test(location.hostname))return;var d=document.documentElement;d.style.visibility='hidden';var done=function(){d.style.visibility=''};setTimeout(done,1500);try{fetch('version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b>B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+'?v='+Date.now());}else done()}).catch(done)}catch(e){done()}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>הדינוזאור של גפן</title>
@@ -1158,7 +1158,7 @@ function toggleRec(){const t=recSeq[recI];if(!t||!recStream)return;ac();if(recMR
   VO[t]=a;delete BUF[a];loadClips();recHear(t);recJust=true;if(FBS)FBS.doc('clips/'+hashT(t)).set({t,a,ts:Date.now()}).catch(()=>alert('השמירה לענן לא הצליחה, נסה שוב'));renderRec()};
  recMR.start();recT0=Date.now();recJust=false;setTimeout(()=>{if(recMR&&recFor===t)recMR.stop()},45000);renderRec()}
 function openRec(){recFilter=recFilter||'todo';recI=0;recJust=false;recPick();$('#ovRec').classList.remove('hide','lst');document.body.classList.add('recOn');
- if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'microphone'}).then(p=>{if(p.state==='granted'&&!recStream)recAsk()}).catch(()=>{});renderRec()}
+ if(!recStream)recAsk();renderRec()}
 function closeRec(){recStop();$('#ovRec').classList.add('hide');document.body.classList.remove('recOn')}
 
 
@@ -1166,7 +1166,7 @@ if(STANDALONE){$('#sRecSec').style.display='';$('#sVsrc').value=CFG.vsrc||'mix';
  $('#sVstyle').value=CFG.vstyle||'normal';const vsave=()=>{CFG.vname=$('#sVname').value;CFG.vstyle=$('#sVstyle').value;voice=null;save('gefen.cfg',CFG);cfgT=Date.now();try{localStorage.setItem('gefen.cfgT',cfgT)}catch(e){}schedPush(0)};$('#sVname').onchange=vsave;$('#sVstyle').onchange=vsave;
  $('#sVtry').onclick=()=>{ac();try{if(speechSynthesis.speaking)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('היי גפן! אני הדינו שלך! בוא נצא למשימה!');voice=null;const vv=curV();if(vv)u.voice=vv;u.lang=vv?vv.lang:'he-IL';u.pitch=vp()[0];u.rate=vp()[1];window.__uu=u;speechSynthesis.speak(u);speechSynthesis.resume()}catch(e){}};$('#sRecOpen').onclick=openRec;$('#recClose').onclick=closeRec;$('#recAsk').onclick=recAsk;$('#recBig').onclick=toggleRec;$('#recPlay').onclick=()=>recHear(recSeq[recI]);$('#recDel').onclick=()=>{const t=recSeq[recI];if(t&&confirmDel(t)){delete VO[t];if(FBS)FBS.doc('clips/'+hashT(t)).delete();renderRec()}};$('#recPrev').onclick=()=>{if(recI>0){recI--;recJust=false;renderRec()}};$('#recNext').onclick=()=>{if(recI<recSeq.length-1){recI++;recJust=false;renderRec()}};$('#recLstB').onclick=()=>{$('#ovRec').classList.toggle('lst');const c=$('#recList .cur');if(c)c.scrollIntoView({block:'center'})};$$('#ovRec .recF button').forEach(b=>b.onclick=()=>{if(recMR)return;recFilter=b.dataset.f;recI=0;recJust=false;recPick();renderRec()})}
 const alignGear=()=>{try{const r=$('#snd').getBoundingClientRect(),g=$('#gear');if(!r.width)return;g.style.left=Math.max(4,r.left+r.width/2-g.offsetWidth/2)+'px'}catch(e){}};addEventListener('resize',()=>setTimeout(alignGear,50));setTimeout(alignGear,300);setTimeout(alignGear,1500);
-const BUILD='202612160126';const bTxt=b=>{if(!/^\d{12}$/.test(b))return 'גרסת פיתוח';return `${b.slice(6,8)}.${b.slice(4,6)} ${b.slice(8,10)}:${b.slice(10,12)}`};
+const BUILD='202612160133';const bTxt=b=>{if(!/^\d{12}$/.test(b))return 'גרסת פיתוח';return `${b.slice(6,8)}.${b.slice(4,6)} ${b.slice(8,10)}:${b.slice(10,12)}`};
 async function latestBuild(){if(!STANDALONE)return null;try{const r=await fetch('version.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)return null;return (await r.json()).b}catch(e){return null}}
 const doUpdate=()=>{try{sessionStorage.setItem('gefen.upd','1')}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
 async function checkUpd(auto){const m=$('#sUpdMsg');const lb=await latestBuild();
